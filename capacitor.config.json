@@ -1,0 +1,1 @@
+{"appId":"com.enquiries.sitedraw","appName":"SiteDraw","webDir":"dist","plugins":{"BluetoothLe":{"displayStrings":{"scanning":"Looking for lasers…","cancel":"Cancel","availableDevices":"Lasers found","noDeviceFound":"No laser found"}}}}
