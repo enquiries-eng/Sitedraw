@@ -30,6 +30,7 @@ Measure a building on site and leave with planning-ready existing drawings. Runs
 - **Sections.** Cut through the measured plans in either direction. Floor levels, slabs, ceiling heights, cut walls and a pitched or flat roof are drawn. Section marks appear on the plans.
 - **Space standard check (NDSS).** Group rooms into a dwelling, set bedspaces and storeys, and check overall GIA, double and single bedroom areas and widths, built-in storage, bedspace count and ceiling height (2.3 m over 75% of the floor area).
 - **Proposed drawings.** Mark rooms as new and walls or openings as to be removed or new. Then switch between *Existing* and *Proposed* drawings. New walls are shaded lighter, removed walls are shown dashed, and areas are recalculated.
+- **Phone depth sensor (ToF).** In the Android app, on phones with a time-of-flight depth sensor that Android lets apps use, **Phone ToF** (top bar) or the **ToF** button on a wall opens a depth view with a crosshair. It returns the distance to the point under the cross into the selected box or wall. It's best from 0.3 to about 4 m on matt surfaces, and is typically within 1–2%. Use the laser for critical dimensions. The button only appears on phones that support it.
 - **Camera measure (AR).** On ARCore Android phones in Chrome, a camera tape measure fills a wall length by marking two points.
 - **Desk and phone.** The same app works on a phone on site and on a computer at the desk for tidying up and exporting.
 
@@ -47,6 +48,7 @@ Measure a building on site and leave with planning-ready existing drawings. Runs
 ## Limits
 
 - Bluetooth lasers: the Leica and Bosch protocols follow their known Bluetooth LE services but have not been tested with every model. Test with your own meter before relying on it. Keyboard mode is the fallback. Web Bluetooth needs Chrome or Edge, so not Safari or Firefox.
+- Phone ToF: only phones whose depth sensor is open to apps show the button. Many recent phones have dropped ToF sensors, and some makers keep them for their own camera app. Shiny, dark or glass surfaces and long distances give no reading.
 - The camera measure needs Chrome on an ARCore phone. It does not work inside the Android app's web view, and it is less accurate than a laser.
 - No cloud sync yet. Surveys stay on the device; use **Back up survey** to move them.
 - Elevations are drawn from what you enter, not generated from the plans. Sections assume flat ceilings at each room's height.

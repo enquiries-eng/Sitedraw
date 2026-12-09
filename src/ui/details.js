@@ -26,6 +26,7 @@ export function renderDetails(body,p){
     h('p',{},bluetoothAvailable()
       ?'Turn the laser\'s Bluetooth on, then use Connect laser at the top of the screen. Leica DISTO and Bosch GLM / PLR Bluetooth meters are supported. Readings go into the selected box, then the next empty one.'
       :'This browser can\'t use Bluetooth. Use Chrome on Android or a computer, or the Android app.'),
+    h('p',{class:'hint'},'On Android phones with a time-of-flight (ToF) depth sensor, the app also shows a Phone ToF button at the top: aim the cross at a matt surface up to about 4 m away and tap Use reading. It is less precise than a laser, so use it for checks and hard-to-reach spots.'),
     h('p',{class:'hint'},'Any other laser with a "keyboard" (HID) mode works too: pair it with the phone like a keyboard, tap a box and press the laser\'s send button.'),
     h('div',{class:'row'},
       bluetoothAvailable()&&!laserState().connected?h('button',{class:'btn',onclick:connectLaser},'Connect laser'):null,

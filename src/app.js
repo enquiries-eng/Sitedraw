@@ -3,6 +3,7 @@
 import {h,toast,put,fill} from './ui/dom.js';
 import * as store from './store.js';
 import {upgrade,touch} from './engine/model.js';
+import {tofAvailable,measureWithTof} from './tof.js';
 import {connectLaser,disconnectLaser,onLaser,laserState,bluetoothAvailable,triggerLaser} from './laser.js';
 import {renderProjects} from './ui/projects.js';
 import {renderProject} from './ui/project.js';
@@ -35,8 +36,26 @@ export function setHeader(title,back,extra){
     back?h('a',{class:'back',href:back,'aria-label':'Back'},h('span',{'aria-hidden':'true'},'‹')):h('a',{class:'wordmark',href:'#/'},'SiteDraw'),
     h('h1',{class:'title'},title||''),
     extra||null,
+    tofButton(),
     laserButton()
   );
+}
+
+// Phone depth sensor (ToF): shown only in the Android app on phones that offer it.
+let hasTof=false,lastMeasure=null;
+document.addEventListener('focusin',e=>{if(e.target.classList?.contains('measure'))lastMeasure=e.target;});
+tofAvailable().then(v=>{hasTof=v;const old=header.querySelector('.tof');const b=tofButton();if(b&&!old)header.querySelector('.laser:not(.tof)')?.before(b);});
+function tofButton(){
+  if(!hasTof)return null;
+  return h('button',{class:'laser tof',title:'Measure with the phone\'s depth sensor',onclick:async()=>{
+    const target=lastMeasure&&lastMeasure.isConnected?lastMeasure:null;
+    try{
+      const mm=await measureWithTof();
+      if(!mm)return;
+      if(target)target.focus();
+      deliverReading(mm);
+    }catch(e){toast(e.message||String(e),'bad');}
+  }},'Phone ToF');
 }
 
 function laserButton(){
@@ -50,7 +69,7 @@ function laserButton(){
 }
 
 onLaser((type,s)=>{
-  const btn=header.querySelector('.laser');
+  const btn=header.querySelector('.laser:not(.tof)');
   if(btn)btn.replaceWith(laserButton());
   if(type==='connected')toast(`${s.brand} connected. Readings go into the selected box.`,'ok');
   if(type==='error'&&s.error)toast(s.error,'bad');

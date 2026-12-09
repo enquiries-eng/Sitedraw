@@ -9,6 +9,7 @@ import {roomStatusLine} from './project.js';
 import {takePhoto,shrinkImage} from '../files.js';
 import * as store from '../store.js';
 import {arAvailable,measureWithAR} from '../ar.js';
+import {tofAvailable,measureWithTof} from '../tof.js';
 
 const OPENING_TYPES=[['door','Door'],['double-door','Double door'],['window','Window'],['opening','Opening (no door)']];
 const STATUS=[['existing','Existing'],['demolish','To be removed'],['new','New']];
@@ -22,7 +23,9 @@ export function renderRoom(main,p,floorId,roomId,mode){
   setHeader(room.name,back);
 
   const ui={selWall:room.sketch.length?0:null,tab:'walls',drawing:mode==='draw'||room.sketch.length<3,corners:false,placingPhoto:null,thumbs:{}};
-  let canAR=false;arAvailable().then(v=>{canAR=v;if(ui.tab==='walls')renderPanel();});
+  let canAR=false,canTof=false;
+  arAvailable().then(v=>{canAR=v;if(v&&ui.tab==='walls')renderPanel();});
+  tofAvailable().then(v=>{canTof=v;if(v&&ui.tab==='walls')renderPanel();});
 
   const viewer=createViewer({
     onView:()=>draw(),
@@ -179,6 +182,7 @@ export function renderRoom(main,p,floorId,roomId,mode){
           h('th',{},h('button',{class:'wall-tag',onclick:()=>{ui.selWall=i;refresh();}},letter(i)),h('span',{class:'corners'},`${i+1}→${(i+1)%n+1}`)),
           h('td',{},h('div',{class:'measure-cell'},
             numberInput(w.len,v=>{w.len=v;save();refresh();},{measure:true,label:`Wall ${letter(i)} length`}),
+            canTof?h('button',{class:'icon-btn small',title:'Measure with the phone depth sensor (ToF)','aria-label':'Measure wall '+letter(i)+' with the phone depth sensor',onclick:async()=>{try{const v=await measureWithTof();if(v){w.len=v;toast(`Wall ${letter(i)}: ${v} mm`,'ok');save();refresh(true);}}catch(e){toast(e.message,'bad');}}},'ToF'):null,
             canAR?h('button',{class:'icon-btn small',title:'Measure with the camera','aria-label':'Measure wall '+letter(i)+' with the camera',onclick:async()=>{const v=await measureWithAR();if(v){w.len=v;save();refresh(true);}}},'AR'):null)),
           h('td',{},numberInput(w.thickness,v=>{w.thickness=v??0;save();refresh();},{label:`Wall ${letter(i)} thickness`,placeholder:'100'})),
           h('td',{},h('input',{type:'checkbox',checked:w.external,'aria-label':`Wall ${letter(i)} is an external wall`,onchange:e=>{w.external=e.target.checked;if(w.external&&(w.thickness||0)<=DEFAULTS.internalWall)w.thickness=DEFAULTS.externalWall;else if(!w.external&&w.thickness===DEFAULTS.externalWall)w.thickness=DEFAULTS.internalWall;save();refresh(true);}})),
