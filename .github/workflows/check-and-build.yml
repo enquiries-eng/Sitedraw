@@ -45,3 +45,12 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
           if-no-files-found: error
+      - name: Publish the APK as a permanent download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk SiteDraw.apk
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest SiteDraw.apk --target "$GITHUB_SHA" --latest \
+            --title "SiteDraw for Android (latest build)" \
+            --notes "Download SiteDraw.apk on your Android phone, open it, and allow installs from this source when asked. This build is updated automatically every time the app changes."

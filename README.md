@@ -2,7 +2,9 @@
 
 Measure a building on site and leave with planning-ready existing drawings. Runs in the browser with nothing to install, and as an Android app.
 
-**Open the app:** https://enquiries-eng.github.io/sitedraw/ (once GitHub Pages is switched on, see below)
+**Open the app in a browser:** https://enquiries-eng.github.io/sitedraw/ (once GitHub Pages is switched on, see below)
+
+**Download the Android app:** https://github.com/enquiries-eng/sitedraw/releases/latest/download/SiteDraw.apk
 
 ## What it does
 
@@ -73,7 +75,7 @@ Each push to `main` runs `.github/workflows/check-and-build.yml`. It:
 
 1. runs the tests,
 2. builds the web app and publishes `docs/` to the `gh-pages` branch,
-3. builds a debug Android APK. Download it from the workflow run's **Artifacts** (`sitedraw-android`).
+3. builds a debug Android APK and publishes it as `SiteDraw.apk` on the **latest** release, so the download link above always gets the newest build.
 
 To switch on the web version, go to **Settings → Pages**, set **Source: Deploy from a branch**, choose **`gh-pages`** and `/ (root)`, then save.
 

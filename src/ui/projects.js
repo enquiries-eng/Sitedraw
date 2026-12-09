@@ -16,6 +16,7 @@ export async function renderProjects(main){
       h('div',{class:'row'},
         h('button',{class:'btn primary',onclick:async()=>{const p=newProject('New survey');await store.putProject(p);app.project=p;go(`#/p/${p.id}/details`);}},'New survey'),
         h('button',{class:'btn',onclick:importProject},'Open a backup'),
+        window.Capacitor?.isNativePlatform?.()?null:h('a',{class:'btn ghost',href:'https://github.com/enquiries-eng/sitedraw/releases/latest/download/SiteDraw.apk'},'Get the Android app'),
         h('button',{class:'btn ghost',onclick:async()=>{const p=sampleProject();p.id=uid();await store.putProject(p);app.project=p;go(`#/p/${p.id}/floors`);}},'Try the example')))
   );
   if(!list.length)put(page,h('p',{class:'empty'},'No surveys yet. Start one, or open the example to see how it works.'));
